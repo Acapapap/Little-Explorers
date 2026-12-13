@@ -51,35 +51,5 @@
                 android:text="@string/hub_numbers" />
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardAnimals"
-            style="@style/LearningHubCard"
-            app:cardBackgroundColor="@color/animal_color">
-
-            <TextView
-                style="@style/LearningHubCardText"
-                android:text="@string/hub_animals" />
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardColours"
-            style="@style/LearningHubCard"
-            app:cardBackgroundColor="@color/colour_color">
-
-            <TextView
-                style="@style/LearningHubCardText"
-                android:text="@string/hub_colours" />
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardShapes"
-            style="@style/LearningHubCard"
-            app:cardBackgroundColor="@color/shape_color">
-
-            <TextView
-                style="@style/LearningHubCardText"
-                android:text="@string/hub_shapes" />
-        </com.google.android.material.card.MaterialCardView>
-
     </LinearLayout>
 </ScrollView>

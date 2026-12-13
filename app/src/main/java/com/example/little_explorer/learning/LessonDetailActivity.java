@@ -175,15 +175,14 @@ public class LessonDetailActivity extends AppCompatActivity {
         textBigLabel.setText(item.getLabel());
         textWord.setText(item.getWord());
 
-        // Use a smaller font for long lesson names.
-        if (LessonItem.ANIMAL.equals(item.getCategory())
-                || LessonItem.SHAPE.equals(item.getCategory())) {
-            textBigLabel.setTextSize(44);
-        } else {
+        // Set font size based on category
+        if (LessonItem.ALPHABET.equals(item.getCategory())) {
             textBigLabel.setTextSize(120);
+        } else {
+            textBigLabel.setTextSize(90);
         }
 
-        // Set the background colour based on the category.
+        // Set background colour
         cardBig.setCardBackgroundColor(
                 ContextCompat.getColor(this, getCategoryColor(item.getCategory()))
         );
@@ -193,7 +192,7 @@ public class LessonDetailActivity extends AppCompatActivity {
         buttonPrev.setEnabled(index > 0);
         buttonNext.setEnabled(index < items.size() - 1);
 
-        // Simple animation when changing lessons.
+        // Animation
         cardBig.setScaleX(0.8f);
         cardBig.setScaleY(0.8f);
         cardBig.animate()
@@ -201,19 +200,17 @@ public class LessonDetailActivity extends AppCompatActivity {
                 .scaleY(1f)
                 .setDuration(200)
                 .start();
-        playLetterSound();
+
+        // Automatically play sound for alphabet only
+        if (LessonItem.ALPHABET.equals(item.getCategory())) {
+            playLetterSound();
+        }
     }
 
     private int getCategoryColor(String category) {
 
         if (LessonItem.NUMBER.equals(category)) {
             return R.color.number_color;
-        } else if (LessonItem.ANIMAL.equals(category)) {
-            return R.color.animal_color;
-        } else if (LessonItem.COLOUR.equals(category)) {
-            return R.color.colour_color;
-        } else if (LessonItem.SHAPE.equals(category)) {
-            return R.color.shape_color;
         } else {
             return R.color.alphabet_color;
         }

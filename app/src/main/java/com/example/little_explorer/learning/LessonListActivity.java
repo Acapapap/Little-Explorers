@@ -1,4 +1,3 @@
-
 package com.example.little_explorer.learning;
 
 import android.content.Intent;
@@ -36,10 +35,7 @@ public class LessonListActivity extends AppCompatActivity {
 
         findViewById(R.id.buttonBack).setOnClickListener(v -> finish());
 
-        // Use two columns for longer labels.
-        int columns = LessonItem.ANIMAL.equals(category)
-                || LessonItem.SHAPE.equals(category)
-                ? 2 : 3;
+        int columns = 3;
 
         RecyclerView recycler = findViewById(R.id.recyclerLessons);
         recycler.setLayoutManager(new GridLayoutManager(this, columns));
@@ -51,22 +47,12 @@ public class LessonListActivity extends AppCompatActivity {
     }
 
     private String getCategoryTitle(String category) {
-
         switch (category) {
             case LessonItem.ALPHABET:
                 return "Alphabets";
 
             case LessonItem.NUMBER:
                 return "Numbers";
-
-            case LessonItem.ANIMAL:
-                return "Animals";
-
-            case LessonItem.COLOUR:
-                return "Colours";
-
-            case LessonItem.SHAPE:
-                return "Shapes";
 
             default:
                 return "Learning Lessons";
