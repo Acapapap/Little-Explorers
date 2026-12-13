@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">Little-Explorer</string>
+    <string name="app_title">Little Explorers</string>
+    <string name="hub_subtitle">What do you want to learn today?</string>
+
+    <string name="hub_alphabet">ABC\nAlphabet</string>
+    <string name="hub_numbers">123\nNumbers</string>
+    <string name="hub_animals">🐘\nAnimals</string>
+
+    <string name="title_alphabet">Alphabet</string>
+    <string name="title_numbers">Numbers</string>
+    <string name="title_animals">Animals</string>
+
+    <string name="back">← Back</string>
+    <string name="previous">◀ Prev</string>
+    <string name="next">Next ▶</string>
+    <string name="play_sound">▶  Play Sound</string>
+
+    <string name="audio_coming_soon">Audio will be added in Step 4!</string>
+    <string name="lesson_not_found">Oops! Lesson not found.</string>
+
+    <string name="hub_colours">🎨\nColours</string>
+    <string name="hub_shapes">⭐\nShapes</string>
+    <string name="title_colours">Colours</string>
+    <string name="title_shapes">Shapes</string>
 </resources>

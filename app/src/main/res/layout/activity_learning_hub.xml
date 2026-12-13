@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/learningHubRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/app_title"
+            android:textColor="@color/text_dark"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:text="@string/hub_subtitle"
+            android:textColor="@color/text_dark"
+            android:textSize="18sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardAlphabet"
+            style="@style/LearningHubCard"
+            app:cardBackgroundColor="@color/alphabet_color">
+
+            <TextView
+                style="@style/LearningHubCardText"
+                android:text="@string/hub_alphabet" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardNumbers"
+            style="@style/LearningHubCard"
+            app:cardBackgroundColor="@color/number_color">
+
+            <TextView
+                style="@style/LearningHubCardText"
+                android:text="@string/hub_numbers" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardAnimals"
+            style="@style/LearningHubCard"
+            app:cardBackgroundColor="@color/animal_color">
+
+            <TextView
+                style="@style/LearningHubCardText"
+                android:text="@string/hub_animals" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardColours"
+            style="@style/LearningHubCard"
+            app:cardBackgroundColor="@color/colour_color">
+
+            <TextView
+                style="@style/LearningHubCardText"
+                android:text="@string/hub_colours" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardShapes"
+            style="@style/LearningHubCard"
+            app:cardBackgroundColor="@color/shape_color">
+
+            <TextView
+                style="@style/LearningHubCardText"
+                android:text="@string/hub_shapes" />
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

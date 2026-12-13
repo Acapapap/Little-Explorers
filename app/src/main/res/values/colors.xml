@@ -2,4 +2,14 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="app_background">#FFFFF8E1</color>
+    <color name="text_dark">#FF37474F</color>
+
+    <!-- One colour per category -->
+    <color name="alphabet_color">#FFFF7043</color>
+    <color name="number_color">#FF42A5F5</color>
+    <color name="animal_color">#FF66BB6A</color>
+    <color name="colour_color">#FFAB47BC</color>
+    <color name="shape_color">#FFFFCA28</color>
 </resources>
