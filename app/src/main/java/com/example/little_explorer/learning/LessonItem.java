@@ -5,10 +5,6 @@ public class LessonItem {
     // Category names stored once as constants, so a typo can't break the app.
     public static final String ALPHABET = "alphabet";
     public static final String NUMBER = "number";
-    public static final String ANIMAL = "animal";
-    public static final String COLOUR = "colour";
-    public static final String SHAPE = "shape";
-
 
     private final String id;        // unique key, e.g. "animal_elephant" (also used for QR + audio file name)
     private final String category;  // ALPHABET, NUMBER or ANIMAL

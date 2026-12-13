@@ -44,10 +44,6 @@ public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.LessonView
 
         holder.textLabel.setText(item.getLabel());
 
-        holder.textLabel.setTextSize(
-                LessonItem.ANIMAL.equals(item.getCategory()) ? 22 : 44
-        );
-
         holder.card.setCardBackgroundColor(
                 ContextCompat.getColor(
                         holder.itemView.getContext(),
@@ -61,12 +57,6 @@ public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.LessonView
     private int getCategoryColor(String category) {
         if (LessonItem.NUMBER.equals(category)) {
             return R.color.number_color;
-        } else if (LessonItem.ANIMAL.equals(category)) {
-            return R.color.animal_color;
-        } else if (LessonItem.COLOUR.equals(category)) {
-            return R.color.colour_color;
-        } else if (LessonItem.SHAPE.equals(category)) {
-            return R.color.shape_color;
         } else {
             return R.color.alphabet_color;
         }
