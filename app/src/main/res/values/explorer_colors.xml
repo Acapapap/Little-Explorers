@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Main colours -->
+    <color name="explorer_yellow">#FFD52E</color>
+    <color name="explorer_yellow_dark">#E3AB00</color>
+    <color name="explorer_orange">#FF9238</color>
+    <color name="explorer_orange_dark">#E87520</color>
+    <color name="explorer_coral">#FF5835</color>
+
+    <!-- Adventure colours -->
+    <color name="explorer_green">#8DDC28</color>
+    <color name="explorer_green_dark">#68B719</color>
+    <color name="explorer_sky">#14B5EF</color>
+    <color name="explorer_blue">#0655F5</color>
+    <color name="explorer_mint">#B6F8E6</color>
+
+    <!-- Backgrounds -->
+    <color name="explorer_cream">#FFFCEB</color>
+    <color name="explorer_white">#FFFFFF</color>
+    <color name="explorer_light_yellow">#FFF2B8</color>
+
+    <!-- Text -->
+    <color name="explorer_brown">#69451F</color>
+    <color name="explorer_text_secondary">#806747</color>
+
+    <!-- Borders and feedback -->
+    <color name="explorer_border">#F2D990</color>
+    <color name="explorer_error">#C62828</color>
+    <color name="explorer_success">#278B38</color>
+
+</resources>

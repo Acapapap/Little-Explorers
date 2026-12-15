@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF8E7"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🌈 Little Explorers"
+            android:textColor="#65469C"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Parent Dashboard"
+            android:textColor="#333333"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:id="@+id/textWelcome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Welcome, Parent!"
+            android:textColor="#777777"
+            android:textSize="16sp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/textTotalChildren"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/auth_input_bg"
+            android:padding="20dp"
+            android:text="👧 Child Profiles: 0"
+            android:textColor="#65469C"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/buttonAddChild"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="+ Add Child Profile"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#8965C5" />
+
+        <EditText
+            android:id="@+id/editTextSearch"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Search child profiles"
+            android:inputType="text"
+            android:singleLine="true"
+            android:padding="14dp"
+            android:textColor="#333333"
+            android:textColorHint="#777777"
+            android:background="@drawable/auth_input_bg"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="My Children"
+            android:textColor="#333333"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <ListView
+            android:id="@+id/listViewChildren"
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:nestedScrollingEnabled="true"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="8dp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:id="@+id/textEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="No child profiles found."
+            android:textColor="#777777"
+            android:textSize="16sp"
+            android:padding="16dp" />
+
+        <Button
+            android:id="@+id/buttonProgress"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="⭐ Learning Progress"
+            android:textAllCaps="false"
+            android:textColor="#333333"
+            android:backgroundTint="#FFE29A" />
+
+        <Button
+            android:id="@+id/buttonVerification"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="📷 Verify Challenges"
+            android:textAllCaps="false"
+            android:textColor="#333333"
+            android:backgroundTint="#C8E6C9" />
+
+        <Button
+            android:id="@+id/buttonReminder"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="🔔 Learning Reminders"
+            android:textAllCaps="false"
+            android:textColor="#333333"
+            android:backgroundTint="#BBDEFB" />
+
+        <Button
+            android:id="@+id/buttonChildMode"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="🎮 Switch to Child Mode"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#8965C5" />
+
+        <Button
+            android:id="@+id/buttonLogout"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Logout"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#D86B78"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+</ScrollView>
