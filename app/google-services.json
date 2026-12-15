@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "167928067637",
+    "project_id": "little-explorers-4796e",
+    "storage_bucket": "little-explorers-4796e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:167928067637:android:182750d4fda67f9933e37c",
+        "android_client_info": {
+          "package_name": "com.example.little_explorer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSSZYaLXb0KYMUM0HCVnEDx-9KZHBXzdw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

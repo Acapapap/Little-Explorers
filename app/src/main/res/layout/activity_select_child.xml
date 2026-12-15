@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#A6E9C5"
+    android:fitsSystemWindows="true"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp">
+
+    <!-- Lion Jungle Banner -->
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:src="@drawable/explorer_child_banner"
+        android:background="@drawable/explorer_image_rounded"
+        android:clipToOutline="true"
+        android:scaleType="centerCrop"
+        android:importantForAccessibility="no" />
+
+    <!-- Heading -->
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Who's exploring?"
+        android:textSize="32sp"
+        android:fontFamily="@font/fredoka_bold"
+        android:textColor="@color/explorer_brown"
+        android:gravity="center"
+        android:includeFontPadding="false" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Choose your profile to start!"
+        android:textSize="16sp"
+        android:fontFamily="@font/nunito"
+        android:textColor="@color/explorer_brown"
+        android:gravity="center" />
+
+    <!-- Empty Profile Message -->
+
+    <TextView
+        android:id="@+id/textNoChildren"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/explorer_image_rounded"
+        android:padding="20dp"
+        android:text="No little explorers yet! Ask your parent to create a profile."
+        android:textSize="16sp"
+        android:fontFamily="@font/nunito_bold"
+        android:textColor="@color/explorer_brown"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <!-- Child Profile List -->
+
+    <ListView
+        android:id="@+id/listSelectChildren"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="22dp"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="12dp"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp"
+        android:listSelector="@android:color/transparent"
+        android:scrollbars="none" />
+
+    <!-- Parent Area Button -->
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/buttonParentArea"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/explorer_button_white"
+        android:backgroundTint="@null"
+        app:backgroundTint="@null"
+        android:text="🔒 Parent Area"
+        android:textAllCaps="false"
+        android:textSize="19sp"
+        android:fontFamily="@font/fredoka_semibold"
+        android:textColor="@color/explorer_brown"
+        android:paddingBottom="5dp"
+        android:stateListAnimator="@null" />
+
+</LinearLayout>

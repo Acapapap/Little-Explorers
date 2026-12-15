@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FFF8E7"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Child's Name"
+        android:textColor="#333333"
+        android:textStyle="bold"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/editChildName"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:hint="Enter child's nickname"
+        android:inputType="textPersonName"
+        android:maxLength="40"
+        android:padding="14dp"
+        android:textColor="#333333"
+        android:textColorHint="#777777"
+        android:background="@drawable/auth_input_bg"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Age (4–8 years)"
+        android:textColor="#333333"
+        android:textStyle="bold"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/editChildAge"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:hint="Enter age"
+        android:inputType="number"
+        android:maxLength="2"
+        android:padding="14dp"
+        android:textColor="#333333"
+        android:textColorHint="#777777"
+        android:background="@drawable/auth_input_bg"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Choose Avatar"
+        android:textColor="#333333"
+        android:textStyle="bold"
+        android:textSize="16sp" />
+
+    <Spinner
+        android:id="@+id/spinnerAvatar"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:backgroundTint="#8965C5"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>
