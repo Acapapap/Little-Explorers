@@ -23,4 +23,9 @@
     <string name="hub_shapes">⭐\nShapes</string>
     <string name="title_colours">Colours</string>
     <string name="title_shapes">Shapes</string>
+
+    <string name="scavenger_prompt_red">Find something red!</string>
+    <string name="scavenger_photo_preview">Scavenger photo preview</string>
+    <string name="scavenger_take_photo">Take Photo</string>
+    <string name="scavenger_submit_verification">Submit for Verification</string>
 </resources>
