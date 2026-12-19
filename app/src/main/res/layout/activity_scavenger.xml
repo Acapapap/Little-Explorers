@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/explorer_cream"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvChallenge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fredoka_bold"
+        android:text="Find something red!"
+        android:textAlignment="center"
+        android:textColor="@color/explorer_brown"
+        android:textSize="24sp" />
+
+    <ImageView
+        android:id="@+id/ivPreview"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/explorer_image_rounded"
+        android:contentDescription="Scavenger photo preview"
+        android:scaleType="centerCrop" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnTakePhoto"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/explorer_button_yellow"
+        android:fontFamily="@font/fredoka_semibold"
+        android:text="Take Photo"
+        android:textAllCaps="false"
+        android:textColor="@color/explorer_brown"
+        android:textSize="16sp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/explorer_button_white"
+        android:enabled="false"
+        android:fontFamily="@font/nunito_bold"
+        android:text="Submit for Verification"
+        android:textAllCaps="false"
+        android:textColor="@color/explorer_brown"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/nunito"
+        android:textAlignment="center"
+        android:textColor="@color/explorer_text_secondary"
+        android:textSize="14sp" />
+</LinearLayout>
