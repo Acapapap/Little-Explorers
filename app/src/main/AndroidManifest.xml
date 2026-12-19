@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -89,9 +90,7 @@
             android:name=".games.ScavengerActivity"
             android:exported="false" />
 
-        <activity
-            android:name=".games.ShakeQuizActivity"
-            android:exported="false" />
+
 
     </application>
 
