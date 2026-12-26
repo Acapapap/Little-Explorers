@@ -51,7 +51,22 @@ public class LessonDetailActivity extends AppCompatActivity {
         }
 
         items = repo.getByCategory(item.getCategory());
-        index = items.indexOf(item);
+        index = -1;
+
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).getId().equals(item.getId())) {
+                index = i;
+                break;
+            }
+        }
+
+        if (index == -1) {
+            Toast.makeText(this,
+                    "Lesson not found",
+                    Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         cardBig = findViewById(R.id.cardBig);
         cardBig.setOnClickListener(v -> {
