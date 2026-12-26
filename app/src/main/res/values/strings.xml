@@ -24,8 +24,12 @@
     <string name="title_colours">Colours</string>
     <string name="title_shapes">Shapes</string>
 
+    <string name="scavenger_hunt_title">🔎 Scavenger Hunt</string>
+    <string name="scavenger_hunt_subtitle">Snap &amp; find!</string>
     <string name="scavenger_prompt_red">Find something red!</string>
     <string name="scavenger_photo_preview">Scavenger photo preview</string>
     <string name="scavenger_take_photo">Take Photo</string>
     <string name="scavenger_submit_verification">Submit for Verification</string>
+    <string name="scavenger_placeholder_hint">Tap Take Photo to snap your find!</string>
+    <string name="scavenger_helper_tip">Snap a photo to earn a star!</string>
 </resources>
