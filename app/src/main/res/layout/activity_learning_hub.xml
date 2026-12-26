@@ -51,5 +51,25 @@
                 android:text="@string/hub_numbers" />
         </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardScavengerTest"
+            style="@style/LearningHubCard"
+            app:cardBackgroundColor="@color/scavenger_card_bg">
+
+            <TextView
+                style="@style/LearningHubCardText"
+                android:text="@string/scavenger_hunt_title" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardShakeQuiz"
+            style="@style/LearningHubCard"
+            app:cardBackgroundColor="#66BB6A">
+
+            <TextView
+                style="@style/LearningHubCardText"
+                android:text="Shake Quiz" />
+        </com.google.android.material.card.MaterialCardView>
+
     </LinearLayout>
 </ScrollView>

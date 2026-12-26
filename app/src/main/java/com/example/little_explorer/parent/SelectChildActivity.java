@@ -68,6 +68,8 @@ public class SelectChildActivity extends AppCompatActivity {
                     ChildRepository.selectedChildName =
                             child.getName();
 
+
+
                     Intent intent = new Intent(
                             this, LearningHubActivity.class);
 
@@ -76,6 +78,17 @@ public class SelectChildActivity extends AppCompatActivity {
 
                     intent.putExtra("childName",
                             child.getName());
+
+                    com.google.firebase.auth.FirebaseUser currentUser =
+                            com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+                    String parentUid = (currentUser != null) ? currentUser.getUid() : null;
+                    if (parentUid != null) {
+                        getSharedPreferences("little_explorer_prefs", MODE_PRIVATE)
+                                .edit()
+                                .putString("active_parent_id", parentUid)
+                                .putString("active_child_id", child.getChildId())
+                                .apply();
+                    }
 
                     startActivity(intent);
                 });

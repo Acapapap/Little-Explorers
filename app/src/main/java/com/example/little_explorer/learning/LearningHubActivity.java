@@ -2,11 +2,14 @@ package com.example.little_explorer.learning;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.little_explorer.R;
+import com.example.little_explorer.games.ScavengerActivity;
+import com.example.little_explorer.games.ShakeQuizActivity;
 
 public class LearningHubActivity extends AppCompatActivity {
 
@@ -24,6 +27,18 @@ public class LearningHubActivity extends AppCompatActivity {
         // Numbers button
         findViewById(R.id.cardNumbers).setOnClickListener(v ->
                 openCategory(LessonItem.NUMBER));
+
+        View cardScavenger = findViewById(R.id.cardScavengerTest);
+        if (cardScavenger != null) {
+            cardScavenger.setOnClickListener(v ->
+                    startActivity(new Intent(this, ScavengerActivity.class)));
+        }
+
+        View cardShakeQuiz = findViewById(R.id.cardShakeQuiz);
+        if (cardShakeQuiz != null) {
+            cardShakeQuiz.setOnClickListener(v ->
+                    startActivity(new Intent(this, ShakeQuizActivity.class)));
+        }
     }
 
     private void openCategory(String category) {

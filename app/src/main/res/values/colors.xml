@@ -12,4 +12,6 @@
     <color name="animal_color">#FF66BB6A</color>
     <color name="colour_color">#FFAB47BC</color>
     <color name="shape_color">#FFFFCA28</color>
+    <color name="scavenger_card_bg">#7E57C2</color>
+    <color name="scavenger_card_stroke">#B39DDB</color>
 </resources>
