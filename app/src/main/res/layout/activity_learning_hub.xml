@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/learningHubRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background"
-    android:fillViewport="true">
+    android:background="@color/explorer_cream"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,63 +15,509 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <TextView
+        <!-- Back Button -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonBack"
+            android:layout_width="100dp"
+            android:layout_height="48dp"
+            android:background="@drawable/explorer_button_yellow"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:text="← Back"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/fredoka_semibold"
+            android:stateListAnimator="@null"
+            android:paddingBottom="5dp" />
+
+        <!-- Animal Banner -->
+
+        <ImageView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/app_title"
-            android:textColor="@color/text_dark"
-            android:textSize="34sp"
-            android:textStyle="bold" />
+            android:layout_height="160dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/explorer_child_banner"
+            android:background="@drawable/explorer_image_rounded"
+            android:clipToOutline="true"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no" />
+
+        <!-- Heading -->
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
-            android:text="@string/hub_subtitle"
-            android:textColor="@color/text_dark"
-            android:textSize="18sp" />
+            android:text="@string/app_title"
+            android:textColor="@color/explorer_brown"
+            android:textSize="34sp"
+            android:fontFamily="@font/fredoka_bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="Choose your next adventure!"
+            android:textColor="@color/explorer_text_secondary"
+            android:textSize="16sp"
+            android:fontFamily="@font/nunito" />
+
+
+        <!-- My Rewards -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardRewards"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="104dp"
+                android:background="@drawable/explorer_button_yellow"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="22dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_reward_trophy"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="My Rewards"
+                        android:textSize="22sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/fredoka_bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Collect stars and unlock badges!"
+                        android:textSize="14sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/nunito" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold"
+                    android:textColor="@color/explorer_brown"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Alphabet -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardAlphabet"
-            style="@style/LearningHubCard"
-            app:cardBackgroundColor="@color/alphabet_color">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-            <TextView
-                style="@style/LearningHubCardText"
-                android:text="@string/hub_alphabet" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="104dp"
+                android:background="@drawable/explorer_button_peach"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="22dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_hub_alphabet"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Alphabet"
+                        android:textSize="22sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/fredoka_bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Discover letters and sounds"
+                        android:textSize="14sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/nunito" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold"
+                    android:textColor="@color/explorer_brown"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Numbers -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardNumbers"
-            style="@style/LearningHubCard"
-            app:cardBackgroundColor="@color/number_color">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-            <TextView
-                style="@style/LearningHubCardText"
-                android:text="@string/hub_numbers" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="104dp"
+                android:background="@drawable/explorer_button_blue"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="22dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_hub_numbers"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Numbers"
+                        android:textSize="22sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/fredoka_bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Let's learn to count!"
+                        android:textSize="14sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/nunito" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold"
+                    android:textColor="@color/explorer_brown"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- QR Flashcards -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardQRScanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="104dp"
+                android:background="@drawable/explorer_button_purple"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="22dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_hub_qr"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Scan &amp; Learn"
+                        android:textSize="22sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/fredoka_bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Discover QR flashcards"
+                        android:textSize="14sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/nunito" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold"
+                    android:textColor="@color/explorer_brown"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Scavenger Hunt -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardScavengerTest"
-            style="@style/LearningHubCard"
-            app:cardBackgroundColor="@color/scavenger_card_bg">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-            <TextView
-                style="@style/LearningHubCardText"
-                android:text="@string/scavenger_hunt_title" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="104dp"
+                android:background="@drawable/explorer_button_teal"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="22dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_hub_scavenger"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Scavenger Hunt"
+                        android:textSize="22sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/fredoka_bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Explore the world around you"
+                        android:textSize="14sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/nunito" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold"
+                    android:textColor="@color/explorer_brown"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Shake Quiz -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardShakeQuiz"
-            style="@style/LearningHubCard"
-            app:cardBackgroundColor="#66BB6A">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-            <TextView
-                style="@style/LearningHubCardText"
-                android:text="Shake Quiz" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="104dp"
+                android:background="@drawable/explorer_button_green"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="22dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_hub_shake"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Shake Quiz"
+                        android:textSize="22sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/fredoka_bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Shake, play and learn!"
+                        android:textSize="14sp"
+                        android:textColor="@color/explorer_brown"
+                        android:fontFamily="@font/nunito" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold"
+                    android:textColor="@color/explorer_brown"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Footer -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Every little step is a big adventure!"
+            android:textSize="14sp"
+            android:textColor="@color/explorer_text_secondary"
+            android:fontFamily="@font/nunito" />
+
     </LinearLayout>
+
 </ScrollView>

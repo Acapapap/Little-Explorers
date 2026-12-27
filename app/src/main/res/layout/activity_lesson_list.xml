@@ -1,41 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/lessonListRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background"
+    android:background="@color/explorer_cream"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="24dp">
 
-    <LinearLayout
+    <!-- Back Button -->
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/buttonBack"
+        android:layout_width="100dp"
+        android:layout_height="48dp"
+        android:background="@drawable/explorer_button_yellow"
+        android:backgroundTint="@null"
+        app:backgroundTint="@null"
+        android:text="← Back"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        android:textColor="@color/explorer_brown"
+        android:fontFamily="@font/fredoka_semibold"
+        android:stateListAnimator="@null"
+        android:paddingBottom="5dp" />
+
+    <!-- Animal Banner -->
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="130dp"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/explorer_child_banner"
+        android:background="@drawable/explorer_image_rounded"
+        android:clipToOutline="true"
+        android:scaleType="centerCrop"
+        android:importantForAccessibility="no" />
+
+    <!-- Page Title -->
+
+    <TextView
+        android:id="@+id/textListTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:textColor="@color/explorer_brown"
+        android:textSize="32sp"
+        android:fontFamily="@font/fredoka_bold" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonBack"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/back" />
+    <!-- Subtitle -->
 
-        <TextView
-            android:id="@+id/textListTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textColor="@color/text_dark"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="12dp"
+        android:text="Choose something fun to learn!"
+        android:textSize="15sp"
+        android:textColor="@color/explorer_text_secondary"
+        android:fontFamily="@font/nunito"
+        android:gravity="center" />
+
+    <!-- Lesson Items -->
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerLessons"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
+        android:scrollbars="none" />
 
 </LinearLayout>

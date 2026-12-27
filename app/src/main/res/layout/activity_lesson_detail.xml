@@ -1,106 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/lessonDetailRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/explorer_cream"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonBack"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/back" />
+        <!-- Top Navigation -->
 
-        <TextView
-            android:id="@+id/textProgress"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="end"
-            android:textColor="@color/text_dark"
-            android:textSize="18sp" />
-    </LinearLayout>
-
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardBig"
-        android:layout_width="260dp"
-        android:layout_height="260dp"
-        app:cardCornerRadius="40dp"
-        app:cardElevation="8dp"
-        app:strokeWidth="0dp">
-
-        <TextView
-            android:id="@+id/textBigLabel"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonBack"
+                android:layout_width="100dp"
+                android:layout_height="48dp"
+                android:background="@drawable/explorer_button_yellow"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:text="← Back"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textColor="@color/explorer_brown"
+                android:fontFamily="@font/fredoka_semibold"
+                android:stateListAnimator="@null"
+                android:paddingBottom="5dp" />
+
+            <TextView
+                android:id="@+id/textProgress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:textColor="@color/explorer_brown"
+                android:textSize="18sp"
+                android:fontFamily="@font/nunito_bold" />
+
+        </LinearLayout>
+
+        <!-- Instruction -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:text="Let's learn something new!"
+            android:textColor="@color/explorer_brown"
+            android:textSize="22sp"
+            android:fontFamily="@font/fredoka_bold"
+            android:gravity="center" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Main Learning Card -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardBig"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <TextView
+                android:id="@+id/textBigLabel"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/explorer_lesson_alphabet"
+                android:gravity="center"
+                android:paddingBottom="6dp"
+                android:textColor="@android:color/white"
+                android:textSize="120sp"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/fredoka_bold" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Learning Word -->
+
+        <TextView
+            android:id="@+id/textWord"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
             android:gravity="center"
-            android:textColor="@color/white"
-            android:textStyle="bold" />
-    </com.google.android.material.card.MaterialCardView>
+            android:textColor="@color/explorer_brown"
+            android:textSize="28sp"
+            android:fontFamily="@font/fredoka_bold" />
 
-    <TextView
-        android:id="@+id/textWord"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:gravity="center"
-        android:textColor="@color/text_dark"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        <!-- Play Audio -->
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/buttonPlay"
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:text="@string/play_sound"
-        android:textSize="22sp"
-        app:cornerRadius="36dp" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonPlay"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="@drawable/explorer_button_yellow"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:drawableStart="@drawable/ic_explorer_sound"
+            android:drawablePadding="8dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="6dp"
+            android:text="Play Sound"
+            android:textSize="22sp"
+            android:fontFamily="@font/fredoka_semibold"
+            android:textColor="@color/explorer_brown"
+            android:textAllCaps="false"
+            android:stateListAnimator="@null" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:orientation="horizontal">
+        <!-- Previous and Next -->
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonPrev"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="64dp"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:text="@string/previous"
-            android:textSize="18sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonNext"
-            android:layout_width="0dp"
-            android:layout_height="64dp"
-            android:layout_marginStart="8dp"
-            android:layout_weight="1"
-            android:text="@string/next"
-            android:textSize="18sp" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonPrev"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/explorer_button_purple"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:text="‹ Previous"
+                android:textSize="18sp"
+                android:fontFamily="@font/fredoka_semibold"
+                android:textColor="@color/explorer_brown"
+                android:textAllCaps="false"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="6dp"
+                android:stateListAnimator="@null" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonNext"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/explorer_button_green"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:text="Next ›"
+                android:textSize="18sp"
+                android:fontFamily="@font/fredoka_semibold"
+                android:textColor="@color/explorer_brown"
+                android:textAllCaps="false"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="6dp"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
-</LinearLayout>
+</ScrollView>

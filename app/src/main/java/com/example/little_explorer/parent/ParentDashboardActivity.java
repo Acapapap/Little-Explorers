@@ -1,4 +1,3 @@
-
 package com.example.little_explorer.parent;
 
 import android.content.Intent;
@@ -6,9 +5,11 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -19,8 +20,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.little_explorer.R;
 import com.example.little_explorer.auth.LoginActivity;
-import com.example.little_explorer.learning.LearningHubActivity;
-
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.android.gms.tasks.Task;
@@ -135,19 +134,28 @@ public class ParentDashboardActivity extends AppCompatActivity {
         });
 
         buttonProgress.setOnClickListener(v ->
-                Toast.makeText(this,
-                        "Learning progress coming soon",
-                        Toast.LENGTH_SHORT).show());
+                showLearningProgress());
 
-        buttonVerification.setOnClickListener(v ->
-                Toast.makeText(this,
-                        "Challenge verification coming soon",
-                        Toast.LENGTH_SHORT).show());
+        buttonVerification.setOnClickListener(v -> {
 
-        buttonReminder.setOnClickListener(v ->
-                Toast.makeText(this,
-                        "Learning reminders coming soon",
-                        Toast.LENGTH_SHORT).show());
+            Intent intent = new Intent(
+                    ParentDashboardActivity.this,
+                    VerifyChallengesActivity.class
+            );
+
+            startActivity(intent);
+        });
+
+
+        buttonReminder.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    ParentDashboardActivity.this,
+                    LearningReminderActivity.class
+            );
+
+            startActivity(intent);
+        });
 
         buttonLogout.setOnClickListener(v ->
                 showLogoutDialog());
@@ -344,13 +352,13 @@ public class ParentDashboardActivity extends AppCompatActivity {
     }
 
     // CHILD PROFILE OPTIONS
+
     private void showChildOptions(ChildProfile child) {
 
         String[] options = {
-                "Start Learning",
-                "View Progress",
-                "Edit Profile",
-                "Delete Profile"
+                "⭐ View Progress",
+                "✏️ Edit Profile",
+                "🗑️ Delete Profile"
         };
 
         new AlertDialog.Builder(this)
@@ -361,50 +369,32 @@ public class ParentDashboardActivity extends AppCompatActivity {
 
                         case 0:
 
-                            ChildRepository.selectedChildId =
-                                    child.getChildId();
-
-                            ChildRepository.selectedChildName =
-                                    child.getName();
-
-                            Intent intent = new Intent(
-                                    this, LearningHubActivity.class);
-
-                            intent.putExtra(
-                                    "childId", child.getChildId());
-
-                            intent.putExtra(
-                                    "childName", child.getName());
-
-                            startActivity(intent);
-                            break;
-
-                        case 1:
-
                             new AlertDialog.Builder(this)
-                                    .setTitle("Learning Progress")
+                                    .setTitle("⭐ Learning Progress")
                                     .setMessage(
-                                            "Name: " + child.getName()
-                                                    + "\nStars: "
+                                            child.getAvatar()
+                                                    + " " + child.getName()
+                                                    + "\n\n⭐ Total Stars: "
                                                     + child.getTotalStars()
-                                                    + "\nCompleted Activities: "
+                                                    + "\n\n📚 Completed Activities: "
                                                     + child.getCompletedActivities())
-                                    .setPositiveButton("OK", null)
+                                    .setPositiveButton("Close", null)
                                     .show();
 
                             break;
 
-                        case 2:
+                        case 1:
 
                             showChildDialog(child);
                             break;
 
-                        case 3:
+                        case 2:
 
                             deleteChild(child);
                             break;
                     }
                 })
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 
@@ -478,7 +468,145 @@ public class ParentDashboardActivity extends AppCompatActivity {
                 filteredList.isEmpty()
                         ? View.GONE
                         : View.VISIBLE);
+
+        // NEW: Resize list according to number of profiles
+        updateListViewHeight();
     }
+
+    // NEW: FIX DASHBOARD SCROLLING
+    private void updateListViewHeight() {
+
+        ListAdapter adapter = listViewChildren.getAdapter();
+
+        if (adapter == null || adapter.getCount() == 0) {
+            return;
+        }
+
+        listViewChildren.post(() -> {
+
+            int availableWidth = listViewChildren.getWidth()
+                    - listViewChildren.getPaddingLeft()
+                    - listViewChildren.getPaddingRight();
+
+            if (availableWidth <= 0) {
+                return;
+            }
+
+            int totalHeight = 0;
+
+            int widthSpec = View.MeasureSpec.makeMeasureSpec(
+                    availableWidth,
+                    View.MeasureSpec.EXACTLY);
+
+            for (int i = 0; i < adapter.getCount(); i++) {
+
+                View item = adapter.getView(
+                        i, null, listViewChildren);
+
+                ViewGroup.LayoutParams itemParams =
+                        item.getLayoutParams();
+
+                int heightSpec;
+
+                if (itemParams != null && itemParams.height > 0) {
+
+                    heightSpec = View.MeasureSpec.makeMeasureSpec(
+                            itemParams.height,
+                            View.MeasureSpec.EXACTLY);
+
+                } else {
+
+                    heightSpec = View.MeasureSpec.makeMeasureSpec(
+                            0, View.MeasureSpec.UNSPECIFIED);
+                }
+
+                item.measure(widthSpec, heightSpec);
+
+                totalHeight += item.getMeasuredHeight();
+            }
+
+            ViewGroup.LayoutParams params =
+                    listViewChildren.getLayoutParams();
+
+            params.height = totalHeight
+                    + listViewChildren.getDividerHeight()
+                    * Math.max(0, adapter.getCount() - 1)
+                    + listViewChildren.getPaddingTop()
+                    + listViewChildren.getPaddingBottom();
+
+            listViewChildren.setLayoutParams(params);
+        });
+    }
+
+
+    private void showLearningProgress() {
+
+        buttonProgress.setEnabled(false);
+        buttonProgress.setText("Loading progress...");
+
+        ChildRepository.loadChildren()
+                .addOnSuccessListener(this, unused -> {
+
+                    buttonProgress.setEnabled(true);
+                    buttonProgress.setText("⭐ Learning Progress");
+
+                    refreshList();
+
+                    if (childList.isEmpty()) {
+
+                        new AlertDialog.Builder(this)
+                                .setTitle("⭐ Learning Progress")
+                                .setMessage(
+                                        "No child profiles found. "
+                                                + "Please add a child profile first.")
+                                .setPositiveButton("OK", null)
+                                .show();
+
+                        return;
+                    }
+
+                    StringBuilder progress = new StringBuilder();
+
+                    progress.append(
+                            "Monitor your little explorers' achievements!\n\n");
+
+                    for (ChildProfile child : childList) {
+
+                        progress.append(child.getAvatar())
+                                .append(" ")
+                                .append(child.getName())
+                                .append("\n");
+
+                        progress.append("⭐ Total Stars: ")
+                                .append(child.getTotalStars())
+                                .append("\n");
+
+                        progress.append("📚 Completed Activities: ")
+                                .append(child.getCompletedActivities())
+                                .append("\n");
+
+                        progress.append("\n");
+                    }
+
+                    new AlertDialog.Builder(this)
+                            .setTitle("⭐ Learning Progress")
+                            .setMessage(progress.toString().trim())
+                            .setPositiveButton("Close", null)
+                            .show();
+
+                })
+                .addOnFailureListener(this, e -> {
+
+                    buttonProgress.setEnabled(true);
+                    buttonProgress.setText("⭐ Learning Progress");
+
+                    Toast.makeText(this,
+                            "Unable to load learning progress: "
+                                    + e.getMessage(),
+                            Toast.LENGTH_LONG).show();
+                });
+    }
+
 
     // LOGOUT
     private void showLogoutDialog() {

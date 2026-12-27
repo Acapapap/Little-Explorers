@@ -1,170 +1,234 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootScavenger"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background"
-    android:padding="16dp">
+    android:background="@color/explorer_cream"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
-    <!-- Mission card -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardMission"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/white"
-        app:cardCornerRadius="22dp"
-        app:cardElevation="3dp"
-        app:strokeColor="#E0E0E0"
-        app:strokeWidth="1dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <LinearLayout
+        <!-- Back Button -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonBack"
+            android:layout_width="100dp"
+            android:layout_height="48dp"
+            android:background="@drawable/explorer_button_yellow"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:text="← Back"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/fredoka_semibold"
+            android:stateListAnimator="@null"
+            android:paddingBottom="5dp" />
+
+        <!-- Page Title -->
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="18dp"
-            android:paddingVertical="14dp">
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="Scavenger Hunt"
+            android:textColor="@color/explorer_brown"
+            android:textSize="32sp"
+            android:fontFamily="@font/fredoka_bold" />
 
-            <TextView
-                android:id="@+id/tvMissionBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Mission Time!"
-                android:textColor="@color/scavenger_card_bg"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+        <!-- Subtitle -->
 
-            <TextView
-                android:id="@+id/tvChallenge"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="@string/scavenger_prompt_red"
-                android:textColor="@color/text_dark"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- Rounded photo frame + empty-state placeholder -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardPhotoFrame"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="14dp"
-        android:layout_marginBottom="12dp"
-        app:cardBackgroundColor="#EEF7FF"
-        app:cardCornerRadius="26dp"
-        app:cardElevation="2dp"
-        app:strokeColor="#90CAF9"
-        app:strokeWidth="2.5dp"
-        app:layout_constraintBottom_toTopOf="@id/cardStatusPill"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardMission">
-
-        <FrameLayout
+        <TextView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Explore, discover and capture!"
+            android:textColor="@color/explorer_text_secondary"
+            android:textSize="15sp"
+            android:fontFamily="@font/nunito" />
+
+        <!-- Mission Card -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMission"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#E0E0E0"
+            app:strokeWidth="1dp">
 
             <LinearLayout
-                android:id="@+id/layoutEmptyHint"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="center"
                 android:orientation="vertical"
                 android:padding="20dp">
 
                 <TextView
+                    android:id="@+id/tvMissionBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="📷"
-                    android:textSize="48sp" />
+                    android:text="Mission Time!"
+                    android:textColor="@color/scavenger_card_bg"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/fredoka_semibold" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvChallenge"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:gravity="center"
-                    android:text="Tap Take Photo to snap your find!"
-                    android:textColor="@color/text_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:text="@string/scavenger_prompt_red"
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="24sp"
+                    android:fontFamily="@font/fredoka_bold" />
+
             </LinearLayout>
 
-            <ImageView
-                android:id="@+id/ivPreview"
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Photo Preview Frame -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardPhotoFrame"
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:layout_marginTop="18dp"
+            app:cardBackgroundColor="#EEF7FF"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#90CAF9"
+            app:strokeWidth="2.5dp">
+
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/scavenger_photo_preview"
-                android:scaleType="centerCrop" />
-        </FrameLayout>
-    </com.google.android.material.card.MaterialCardView>
+                android:layout_height="match_parent">
 
-    <!-- Status pill -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardStatusPill"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
-        app:cardBackgroundColor="#E8F5E9"
-        app:cardCornerRadius="999dp"
-        app:cardElevation="0dp"
-        app:strokeColor="#81C784"
-        app:strokeWidth="1dp"
-        app:layout_constraintBottom_toTopOf="@id/btnTakePhoto"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+                <!-- Empty Photo Placeholder -->
 
-        <TextView
-            android:id="@+id/tvStatusPill"
+                <LinearLayout
+                    android:id="@+id/layoutEmptyHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <ImageView
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:src="@drawable/ic_hunt_camera"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center"
+                        android:text="Tap Take Photo to snap your find!"
+                        android:textColor="@color/explorer_brown"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/nunito_bold" />
+
+                </LinearLayout>
+
+                <!-- Captured Photo -->
+
+                <ImageView
+                    android:id="@+id/ivPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/scavenger_photo_preview"
+                    android:scaleType="centerCrop" />
+
+            </FrameLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Submission Status -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardStatusPill"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:paddingHorizontal="14dp"
-            android:paddingVertical="8dp"
-            android:text="Ready for your photo!"
-            android:textColor="#2E7D32"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-    </com.google.android.material.card.MaterialCardView>
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="#E8F5E9"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#81C784"
+            app:strokeWidth="1dp">
 
-    <!-- Capture button -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnTakePhoto"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:text="@string/scavenger_take_photo"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:backgroundTint="#1E88E5"
-        app:cornerRadius="20dp"
-        app:layout_constraintBottom_toTopOf="@id/btnSubmit"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+            <TextView
+                android:id="@+id/tvStatusPill"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp"
+                android:text="Ready for your photo!"
+                android:textColor="#2E7D32"
+                android:textSize="14sp"
+                android:fontFamily="@font/nunito_bold" />
 
-    <!-- Submit button -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnSubmit"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:layout_marginTop="8dp"
-        android:text="@string/scavenger_submit_verification"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:backgroundTint="#2E7D32"
-        app:cornerRadius="20dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        </com.google.android.material.card.MaterialCardView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Take Photo Button -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnTakePhoto"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/explorer_hunt_button_blue"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:drawableStart="@drawable/ic_hunt_camera"
+            android:drawableTint="@android:color/white"
+            android:drawablePadding="8dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="6dp"
+            android:text="@string/scavenger_take_photo"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:fontFamily="@font/fredoka_semibold"
+            android:stateListAnimator="@null" />
+
+        <!-- Submit Button -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="64dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/explorer_hunt_button_green"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="18dp"
+            android:text="@string/scavenger_submit_verification"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:fontFamily="@font/fredoka_semibold"
+            android:stateListAnimator="@null" />
+
+    </LinearLayout>
+
+</ScrollView>
