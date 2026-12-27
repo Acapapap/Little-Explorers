@@ -82,6 +82,12 @@
         <activity
             android:name=".games.ScavengerActivity"
             android:exported="false" />
+        <activity
+            android:name=".linking.ChildDeviceLinkActivity"
+            android:exported="false" />
+        <activity
+            android:name=".linking.ParentDeviceLinkActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

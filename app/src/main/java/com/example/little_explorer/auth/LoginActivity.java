@@ -1,3 +1,4 @@
+
 package com.example.little_explorer.auth;
 
 import android.content.Intent;
@@ -11,6 +12,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.little_explorer.R;
+import com.example.little_explorer.linking.ChildDeviceLinkActivity;
 import com.example.little_explorer.parent.ChildRepository;
 import com.example.little_explorer.parent.SelectChildActivity;
 import com.google.firebase.auth.FirebaseAuth;
@@ -20,9 +22,9 @@ public class LoginActivity extends AppCompatActivity {
     private EditText editTextEmail;
     private EditText editTextPassword;
     private Button buttonLogin;
+    private Button buttonConnectChild;
     private TextView textRegister;
     private TextView textForgotPassword;
-
     private FirebaseAuth mAuth;
 
     @Override
@@ -35,22 +37,33 @@ public class LoginActivity extends AppCompatActivity {
         editTextEmail = findViewById(R.id.editTextEmail);
         editTextPassword = findViewById(R.id.editTextPassword);
         buttonLogin = findViewById(R.id.buttonLogin);
+        buttonConnectChild = findViewById(R.id.buttonConnectChild);
         textRegister = findViewById(R.id.textRegister);
         textForgotPassword = findViewById(R.id.textForgotPassword);
 
         buttonLogin.setOnClickListener(v -> loginParent());
 
+        buttonConnectChild.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    LoginActivity.this,
+                    ChildDeviceLinkActivity.class
+            );
+            startActivity(intent);
+        });
+
         textRegister.setOnClickListener(v -> {
             Intent intent = new Intent(
                     LoginActivity.this,
-                    RegisterActivity.class);
+                    RegisterActivity.class
+            );
             startActivity(intent);
         });
 
         textForgotPassword.setOnClickListener(v -> {
             Intent intent = new Intent(
                     LoginActivity.this,
-                    ForgotPasswordActivity.class);
+                    ForgotPasswordActivity.class
+            );
             startActivity(intent);
         });
     }
@@ -66,16 +79,15 @@ public class LoginActivity extends AppCompatActivity {
         if (email.isEmpty() ||
                 !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
 
-            editTextEmail.setError("Please enter a valid email");
+            editTextEmail.setError(
+                    "Please enter a valid email");
             editTextEmail.requestFocus();
             return;
         }
 
         if (password.length() < 6) {
-
             editTextPassword.setError(
                     "Password must be at least 6 characters");
-
             editTextPassword.requestFocus();
             return;
         }
@@ -102,10 +114,10 @@ public class LoginActivity extends AppCompatActivity {
 
                         Intent intent = new Intent(
                                 LoginActivity.this,
-                                SelectChildActivity.class);
+                                SelectChildActivity.class
+                        );
 
                         intent.putExtra("parentEmail", email);
-
                         startActivity(intent);
                         finish();
 

@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -17,6 +18,7 @@ import com.example.little_explorer.learning.LearningHubActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.example.little_explorer.linking.ParentDeviceLinkActivity;
 
 public class SelectChildActivity extends AppCompatActivity {
 
@@ -62,35 +64,26 @@ public class SelectChildActivity extends AppCompatActivity {
                     ChildProfile child =
                             ChildRepository.childList.get(position);
 
-                    ChildRepository.selectedChildId =
-                            child.getChildId();
+                    new AlertDialog.Builder(this)
+                            .setTitle("How would you like to play?")
+                            .setMessage("Choose how your little explorer will start learning!")
+                            .setPositiveButton("Play on This Device",
+                                    (dialog, which) -> openLearningHub(child))
+                            .setNeutralButton("Link Another Device", (dialog, which) -> {
 
-                    ChildRepository.selectedChildName =
-                            child.getName();
+                                Intent intent = new Intent(
+                                        SelectChildActivity.this,
+                                        ParentDeviceLinkActivity.class
+                                );
 
+                                intent.putExtra("childId", child.getChildId());
+                                intent.putExtra("childName", child.getName());
 
+                                startActivity(intent);
+                            })
+                            .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                            .show();
 
-                    Intent intent = new Intent(
-                            this, LearningHubActivity.class);
-
-                    intent.putExtra("childId",
-                            child.getChildId());
-
-                    intent.putExtra("childName",
-                            child.getName());
-
-                    com.google.firebase.auth.FirebaseUser currentUser =
-                            com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
-                    String parentUid = (currentUser != null) ? currentUser.getUid() : null;
-                    if (parentUid != null) {
-                        getSharedPreferences("little_explorer_prefs", MODE_PRIVATE)
-                                .edit()
-                                .putString("active_parent_id", parentUid)
-                                .putString("active_child_id", child.getChildId())
-                                .apply();
-                    }
-
-                    startActivity(intent);
                 });
 
         buttonParentArea.setOnClickListener(v -> {
@@ -116,7 +109,35 @@ public class SelectChildActivity extends AppCompatActivity {
             loadChildren();
         }
     }
+    private void openLearningHub(ChildProfile child) {
 
+        ChildRepository.selectedChildId = child.getChildId();
+        ChildRepository.selectedChildName = child.getName();
+
+        FirebaseUser currentUser =
+                FirebaseAuth.getInstance().getCurrentUser();
+
+        if (currentUser == null) {
+            returnToLogin();
+            return;
+        }
+
+        String parentUid = currentUser.getUid();
+
+        getSharedPreferences("little_explorer_prefs", MODE_PRIVATE)
+                .edit()
+                .putString("active_parent_id", parentUid)
+                .putString("active_child_id", child.getChildId())
+                .apply();
+
+        Intent intent = new Intent(
+                this, LearningHubActivity.class);
+
+        intent.putExtra("childId", child.getChildId());
+        intent.putExtra("childName", child.getName());
+
+        startActivity(intent);
+    }
     private void loadChildren() {
 
         listSelectChildren.setEnabled(false);
