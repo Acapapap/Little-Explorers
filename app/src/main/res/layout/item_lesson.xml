@@ -1,22 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="120dp"
-    android:layout_margin="8dp"
+    android:layout_margin="6dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="4dp"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="0dp"
     app:strokeWidth="0dp">
 
     <TextView
         android:id="@+id/textLabel"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@drawable/explorer_lesson_alphabet"
         android:gravity="center"
-        android:textColor="@color/white"
-        android:textSize="32sp"
-        android:textStyle="bold" />
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="6dp"
+        android:textColor="@android:color/white"
+        android:textSize="38sp"
+        android:includeFontPadding="false"
+        android:fontFamily="@font/fredoka_bold" />
 
 </com.google.android.material.card.MaterialCardView>

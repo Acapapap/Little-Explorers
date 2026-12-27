@@ -8,6 +8,9 @@
 
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="true"
@@ -19,6 +22,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LittleExplorer"
         tools:targetApi="31">
+        <activity
+            android:name=".parent.LearningReminderActivity"
+            android:exported="false" />
+        <activity
+            android:name=".parent.VerifyChallengesActivity"
+            android:exported="false" />
         <activity
             android:name=".games.ShakeQuizActivity"
             android:exported="false" />
@@ -88,6 +97,26 @@
         <activity
             android:name=".linking.ParentDeviceLinkActivity"
             android:exported="false" />
+
+        <receiver
+            android:name=".parent.ReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".parent.BootReceiver"
+            android:enabled="true"
+            android:exported="false">
+
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+
+        </receiver>
+
+        <activity
+            android:name=".learning.RewardsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

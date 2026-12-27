@@ -1,4 +1,3 @@
-
 package com.example.little_explorer.parent;
 
 import android.content.Intent;
@@ -8,8 +7,9 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AlertDialog;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.little_explorer.R;
@@ -41,6 +41,16 @@ public class SelectChildActivity extends AppCompatActivity {
             returnToLogin();
             return;
         }
+
+        // NEW: Prevent accidental exit or return to login
+        getOnBackPressedDispatcher().addCallback(
+                this, new OnBackPressedCallback(true) {
+
+                    @Override
+                    public void handleOnBackPressed() {
+                        showExitDialog();
+                    }
+                });
 
         ChildRepository.parentEmail = user.getEmail();
 
@@ -109,6 +119,7 @@ public class SelectChildActivity extends AppCompatActivity {
             loadChildren();
         }
     }
+
     private void openLearningHub(ChildProfile child) {
 
         ChildRepository.selectedChildId = child.getChildId();
@@ -138,6 +149,7 @@ public class SelectChildActivity extends AppCompatActivity {
 
         startActivity(intent);
     }
+
     private void loadChildren() {
 
         listSelectChildren.setEnabled(false);
@@ -178,6 +190,23 @@ public class SelectChildActivity extends AppCompatActivity {
                                     + e.getMessage(),
                             Toast.LENGTH_LONG).show();
                 });
+    }
+
+    // NEW: Exit confirmation without logging out
+    private void showExitDialog() {
+
+        new AlertDialog.Builder(this)
+                .setTitle("Exit Little Explorers?")
+                .setMessage("Are you sure you want to exit the application? Your account will remain signed in.")
+                .setPositiveButton("Exit", (dialog, which) -> {
+
+                    // Move app to background without signing out
+                    moveTaskToBack(true);
+
+                })
+                .setNegativeButton("Cancel", (dialog, which) ->
+                        dialog.dismiss())
+                .show();
     }
 
     private void returnToLogin() {

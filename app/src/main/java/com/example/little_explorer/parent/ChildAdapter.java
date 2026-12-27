@@ -17,9 +17,9 @@ import java.util.ArrayList;
 public class ChildAdapter extends ArrayAdapter<ChildProfile> {
 
     private final int[] cardBackgrounds = {
-            R.drawable.explorer_child_card_yellow,
+            R.drawable.explorer_child_card_blue,
             R.drawable.explorer_child_card_green,
-            R.drawable.explorer_child_card_blue
+            R.drawable.explorer_child_card_purple
     };
 
     public ChildAdapter(Context context,

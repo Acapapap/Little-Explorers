@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF8E7"
+    android:background="#F5EDF9"
     android:fitsSystemWindows="true"
     android:fillViewport="true">
 
@@ -14,21 +15,29 @@
         android:gravity="center"
         android:padding="28dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🔒"
-            android:textSize="75sp" />
+        <!-- Animal Illustration -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/explorer_child_banner"
+            android:background="@drawable/explorer_image_rounded"
+            android:clipToOutline="true"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Heading -->
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="Parent Area"
-            android:textColor="#65469C"
+            android:text="🔒 Parent Area"
+            android:textColor="@color/explorer_brown"
             android:textSize="30sp"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/fredoka_bold" />
 
         <TextView
             android:id="@+id/textPinInstruction"
@@ -36,10 +45,13 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="Enter your 4-digit parental PIN."
-            android:textColor="#777777"
+            android:textColor="@color/explorer_text_secondary"
             android:textSize="16sp"
             android:layout_marginTop="12dp"
-            android:layout_marginBottom="28dp" />
+            android:layout_marginBottom="28dp"
+            android:fontFamily="@font/nunito" />
+
+        <!-- PIN Input -->
 
         <EditText
             android:id="@+id/editTextPin"
@@ -50,22 +62,34 @@
             android:inputType="numberPassword"
             android:maxLength="4"
             android:saveEnabled="false"
+            android:importantForAutofill="no"
             android:textSize="22sp"
-            android:textColor="#333333"
-            android:textColorHint="#777777"
-            android:background="@drawable/auth_input_bg"
-            android:padding="16dp" />
+            android:textColor="@color/explorer_brown"
+            android:textColorHint="@color/explorer_text_secondary"
+            android:background="@drawable/explorer_input_bg"
+            android:padding="16dp"
+            android:fontFamily="@font/nunito"
+            android:backgroundTint="@null" />
 
-        <Button
+        <!-- Unlock Button -->
+
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/buttonVerifyPin"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="58dp"
             android:text="Unlock Parent Area"
             android:textAllCaps="false"
             android:textSize="18sp"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#8965C5"
-            android:layout_marginTop="20dp" />
+            android:textColor="@color/explorer_brown"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/fredoka_semibold"
+            android:background="@drawable/explorer_button_purple"
+            android:stateListAnimator="@null"
+            android:paddingBottom="5dp" />
+
+        <!-- Forgot PIN -->
 
         <TextView
             android:id="@+id/textForgotPin"
@@ -73,9 +97,15 @@
             android:layout_height="48dp"
             android:gravity="center"
             android:text="Forgot PIN?"
-            android:textColor="#65469C"
-            android:textStyle="bold"
-            android:layout_marginTop="8dp" />
+            android:textSize="15sp"
+            android:textColor="@color/explorer_brown"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground" />
+
+        <!-- Back -->
 
         <TextView
             android:id="@+id/textCancelPin"
@@ -83,8 +113,13 @@
             android:layout_height="48dp"
             android:gravity="center"
             android:text="Back to Learning"
-            android:textColor="#65469C"
-            android:textStyle="bold" />
+            android:textSize="15sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/nunito_bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground" />
 
     </LinearLayout>
+
 </ScrollView>

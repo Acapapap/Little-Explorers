@@ -4,16 +4,36 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#FFF8E7"
+    android:background="#F5EDF9"
     android:padding="24dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:text="🦁"
+        android:textSize="48sp"
+        android:gravity="center" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your Little Explorer"
+        android:textColor="@color/explorer_brown"
+        android:textSize="24sp"
+        android:fontFamily="@font/fredoka_bold"
+        android:gravity="center"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Child Name -->
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:text="Child's Name"
-        android:textColor="#333333"
-        android:textStyle="bold"
-        android:textSize="16sp" />
+        android:textColor="@color/explorer_brown"
+        android:textSize="16sp"
+        android:fontFamily="@font/nunito_bold"
+        android:labelFor="@id/editChildName" />
 
     <EditText
         android:id="@+id/editChildName"
@@ -23,19 +43,24 @@
         android:inputType="textPersonName"
         android:maxLength="40"
         android:padding="14dp"
-        android:textColor="#333333"
-        android:textColorHint="#777777"
-        android:background="@drawable/auth_input_bg"
+        android:textColor="@color/explorer_brown"
+        android:textColorHint="@color/explorer_text_secondary"
+        android:background="@drawable/explorer_input_bg"
         android:layout_marginTop="8dp"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="16dp"
+        android:fontFamily="@font/nunito"
+        android:backgroundTint="@null" />
+
+    <!-- Child Age -->
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Age (4–8 years)"
-        android:textColor="#333333"
-        android:textStyle="bold"
-        android:textSize="16sp" />
+        android:textColor="@color/explorer_brown"
+        android:textSize="16sp"
+        android:fontFamily="@font/nunito_bold"
+        android:labelFor="@id/editChildAge" />
 
     <EditText
         android:id="@+id/editChildAge"
@@ -45,19 +70,23 @@
         android:inputType="number"
         android:maxLength="2"
         android:padding="14dp"
-        android:textColor="#333333"
-        android:textColorHint="#777777"
-        android:background="@drawable/auth_input_bg"
+        android:textColor="@color/explorer_brown"
+        android:textColorHint="@color/explorer_text_secondary"
+        android:background="@drawable/explorer_input_bg"
         android:layout_marginTop="8dp"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="16dp"
+        android:fontFamily="@font/nunito"
+        android:backgroundTint="@null" />
+
+    <!-- Avatar -->
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Choose Avatar"
-        android:textColor="#333333"
-        android:textStyle="bold"
-        android:textSize="16sp" />
+        android:textColor="@color/explorer_brown"
+        android:textSize="16sp"
+        android:fontFamily="@font/nunito_bold" />
 
     <Spinner
         android:id="@+id/spinnerAvatar"

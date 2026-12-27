@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5EDF9"
+    android:fitsSystemWindows="true"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Back Button -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonBack"
+            android:layout_width="100dp"
+            android:layout_height="48dp"
+            android:background="@drawable/explorer_button_purple"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:text="Back"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/fredoka_semibold"
+            android:stateListAnimator="@null"
+            android:paddingBottom="5dp" />
+
+        <!-- Illustration -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/explorer_child_banner"
+            android:background="@drawable/explorer_image_rounded"
+            android:clipToOutline="true"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no" />
+
+        <!-- Heading -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="Learning Reminders"
+            android:textSize="30sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/fredoka_bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Make learning a little daily adventure!"
+            android:textSize="15sp"
+            android:textColor="@color/explorer_text_secondary"
+            android:fontFamily="@font/nunito" />
+
+        <!-- Reminder Settings -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchReminder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="Daily Reminder"
+                    android:textSize="19sp"
+                    android:textColor="@color/explorer_brown"
+                    android:fontFamily="@font/fredoka_semibold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="20dp"
+                    android:background="#E5D9ED" />
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_explorer_bell"
+                    app:tint="#8965C5"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="Reminder Time"
+                    android:textSize="16sp"
+                    android:textColor="@color/explorer_brown"
+                    android:fontFamily="@font/nunito_bold" />
+
+                <TextView
+                    android:id="@+id/textReminderTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="5:00 PM"
+                    android:textSize="38sp"
+                    android:textColor="@color/explorer_brown"
+                    android:fontFamily="@font/fredoka_bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/buttonChangeTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/explorer_button_blue"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:text="Change Time"
+                    android:textAllCaps="false"
+                    android:textSize="18sp"
+                    android:textColor="@color/explorer_brown"
+                    android:fontFamily="@font/fredoka_semibold"
+                    android:stateListAnimator="@null"
+                    android:paddingBottom="5dp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Save Button -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonSaveReminder"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/explorer_button_green"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:text="Save Reminder"
+            android:textAllCaps="false"
+            android:textSize="20sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/fredoka_semibold"
+            android:stateListAnimator="@null"
+            android:paddingBottom="5dp" />
+
+        <!-- Test Notification -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonTestNotification"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/explorer_button_white"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:text="Send Test Notification"
+            android:textAllCaps="false"
+            android:textSize="17sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/fredoka_semibold"
+            android:stateListAnimator="@null"
+            android:paddingBottom="5dp" />
+
+        <!-- Reminder Status -->
+
+        <TextView
+            android:id="@+id/textReminderStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="No active reminder"
+            android:textSize="15sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/nunito_bold" />
+
+    </LinearLayout>
+
+</ScrollView>

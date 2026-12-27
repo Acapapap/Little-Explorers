@@ -1,4 +1,3 @@
-
 package com.example.little_explorer.learning;
 
 import android.view.LayoutInflater;
@@ -7,7 +6,6 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.little_explorer.R;
@@ -15,7 +13,8 @@ import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 
-public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.LessonViewHolder> {
+public class LessonAdapter extends
+        RecyclerView.Adapter<LessonAdapter.LessonViewHolder> {
 
     public interface OnLessonClickListener {
         void onLessonClick(LessonItem item);
@@ -24,14 +23,20 @@ public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.LessonView
     private final List<LessonItem> items;
     private final OnLessonClickListener listener;
 
-    public LessonAdapter(List<LessonItem> items, OnLessonClickListener listener) {
+    public LessonAdapter(
+            List<LessonItem> items,
+            OnLessonClickListener listener) {
+
         this.items = items;
         this.listener = listener;
     }
 
     @NonNull
     @Override
-    public LessonViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public LessonViewHolder onCreateViewHolder(
+            @NonNull ViewGroup parent,
+            int viewType) {
+
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_lesson, parent, false);
 
@@ -39,26 +44,54 @@ public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.LessonView
     }
 
     @Override
-    public void onBindViewHolder(@NonNull LessonViewHolder holder, int position) {
+    public void onBindViewHolder(
+            @NonNull LessonViewHolder holder,
+            int position) {
+
         LessonItem item = items.get(position);
 
         holder.textLabel.setText(item.getLabel());
 
-        holder.card.setCardBackgroundColor(
-                ContextCompat.getColor(
-                        holder.itemView.getContext(),
-                        getCategoryColor(item.getCategory())
-                )
+        // Apply original category colour with raised design.
+
+        holder.textLabel.setBackgroundResource(
+                getCategoryBackground(item.getCategory())
         );
 
-        holder.card.setOnClickListener(v -> listener.onLessonClick(item));
+        // Maintain text spacing above the raised shadow.
+
+        int horizontalPadding = Math.round(
+                4 * holder.itemView.getResources()
+                        .getDisplayMetrics().density
+        );
+
+        int bottomPadding = Math.round(
+                6 * holder.itemView.getResources()
+                        .getDisplayMetrics().density
+        );
+
+        holder.textLabel.setPadding(
+                horizontalPadding,
+                0,
+                horizontalPadding,
+                bottomPadding
+        );
+
+        // Open selected lesson.
+
+        holder.card.setOnClickListener(v ->
+                listener.onLessonClick(item));
     }
 
-    private int getCategoryColor(String category) {
+    private int getCategoryBackground(String category) {
+
         if (LessonItem.NUMBER.equals(category)) {
-            return R.color.number_color;
+
+            return R.drawable.explorer_lesson_number;
+
         } else {
-            return R.color.alphabet_color;
+
+            return R.drawable.explorer_lesson_alphabet;
         }
     }
 
@@ -67,16 +100,21 @@ public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.LessonView
         return items.size();
     }
 
-    static class LessonViewHolder extends RecyclerView.ViewHolder {
+    static class LessonViewHolder
+            extends RecyclerView.ViewHolder {
 
         final MaterialCardView card;
         final TextView textLabel;
 
         LessonViewHolder(@NonNull View itemView) {
+
             super(itemView);
 
             card = (MaterialCardView) itemView;
-            textLabel = itemView.findViewById(R.id.textLabel);
+
+            textLabel = itemView.findViewById(
+                    R.id.textLabel
+            );
         }
     }
 }

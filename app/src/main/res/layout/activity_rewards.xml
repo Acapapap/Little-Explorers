@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rewardsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/explorer_cream"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Back Button -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonBack"
+            android:layout_width="100dp"
+            android:layout_height="48dp"
+            android:background="@drawable/explorer_button_yellow"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:text="← Back"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="@color/explorer_brown"
+            android:fontFamily="@font/fredoka_semibold"
+            android:stateListAnimator="@null"
+            android:paddingBottom="5dp" />
+
+        <!-- Page Title -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="My Rewards"
+            android:textColor="@color/explorer_brown"
+            android:textSize="34sp"
+            android:fontFamily="@font/fredoka_bold" />
+
+        <TextView
+            android:id="@+id/textRewardGreeting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Look how far you've explored!"
+            android:textColor="@color/explorer_text_secondary"
+            android:textSize="15sp"
+            android:fontFamily="@font/nunito" />
+
+        <!-- Current Level Card -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="#FFF0B5"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#D7A43C"
+            app:strokeWidth="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="24dp">
+
+                <ImageView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:src="@drawable/ic_reward_trophy"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/textCurrentLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="Loading..."
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold" />
+
+                <TextView
+                    android:id="@+id/textLevelTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="20sp"
+                    android:fontFamily="@font/fredoka_semibold" />
+
+                <TextView
+                    android:id="@+id/textTotalStars"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center"
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="32sp"
+                    android:fontFamily="@font/fredoka_bold" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressNextLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:max="100"
+                    android:progress="0"
+                    app:indicatorColor="#D7A43C"
+                    app:trackColor="#E5D5A0"
+                    app:trackThickness="14dp"
+                    app:trackCornerRadius="7dp" />
+
+                <TextView
+                    android:id="@+id/textNextLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="15sp"
+                    android:fontFamily="@font/nunito_bold" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Statistics -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+            <!-- Completed Activities -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/explorer_button_green"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/textCompletedActivities"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Activities completed"
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/nunito_bold" />
+
+            </LinearLayout>
+
+            <!-- Unlocked Badges -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/explorer_button_blue"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/textUnlockedBadges"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="30sp"
+                    android:fontFamily="@font/fredoka_bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Badges unlocked"
+                    android:textColor="@color/explorer_brown"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/nunito_bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Achievements Heading -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="My Achievements"
+            android:textColor="@color/explorer_brown"
+            android:textSize="26sp"
+            android:fontFamily="@font/fredoka_bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Keep learning to unlock new badges!"
+            android:textColor="@color/explorer_text_secondary"
+            android:textSize="14sp"
+            android:fontFamily="@font/nunito" />
+
+        <!-- Badges Generated by Java -->
+
+        <LinearLayout
+            android:id="@+id/layoutAchievements"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical" />
+
+        <!-- Footer -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="Every little step is a big achievement!"
+            android:textColor="@color/explorer_text_secondary"
+            android:textSize="14sp"
+            android:fontFamily="@font/nunito" />
+
+    </LinearLayout>
+
+</ScrollView>
